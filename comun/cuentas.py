@@ -194,6 +194,24 @@ def tarjeta_regalo() -> dict | None:
     return usuario["tarjeta_regalo"]
 
 
+def usar_tarjeta_regalo() -> str | None:
+    """PVBPQAE-8: marca la tarjeta como usada al confirmar la compra (función de Supabase).
+    Devuelve un error o None."""
+    try:
+        sb().rpc("usar_tarjeta_regalo").execute()
+    except Exception as error:
+        if "canjeada" in str(error):
+            texto = "Tu tarjeta regalo ya está canjeada: no se ha aplicado el descuento."
+        else:
+            texto = "No se ha podido usar la tarjeta regalo. Inténtalo de nuevo más tarde."
+        usuario_actual().pop("tarjeta_regalo", None)  # se vuelve a leer de Supabase
+        return texto
+    tarjeta = tarjeta_regalo()
+    if tarjeta:
+        tarjeta["usada"] = True
+    return None
+
+
 # ---------------------------------------------------------------- mis rutinas (estrella)
 # Se guardan en la tabla «rutinas_guardadas» (cada persona solo ve las suyas).
 # Si esa tabla todavía no existe en Supabase, duran solo mientras la sesión está abierta.

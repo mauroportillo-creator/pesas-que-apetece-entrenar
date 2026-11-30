@@ -24,6 +24,7 @@ Cada pantalla está en su propio archivo dentro de  paginas/  (uno por historia)
   mi_progreso.py     PVBPQAE-97  Mi progreso: kilos, entrenamientos y evolución (Isabel)
   admin.py           PVBPQAE-95  Panel de administración (solo el equipo)  (Marta)
   tienda.py          por asignar Tienda de pesas
+  carrito.py         PVBPQAE-8   Usar la tarjeta regalo al comprar      (Elías)
 """
 import streamlit as st
 
